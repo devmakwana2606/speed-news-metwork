@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPEED NEWS NETWORK | સત્ય • ઝડપી • વિશ્વસનીય સમાચાર</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;800&display=swap');
+
+:root {
+  --red:#d40016;
+  --navy:#071b49;
+  --blue:#123c91;
+  --bg:#f4f6fa;
+  --white:#fff;
+  --text:#151923;
+  --muted:#707786;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans Gujarati',Roboto,sans-serif;background:var(--bg);color:var(--text)}
+button,input{font:inherit}
+a{text-decoration:none;color:inherit}
+.container{width:min(1440px,96%);margin:auto}
+
+/* Top breaking bar */
+.topbar{background:var(--navy);color:white;font-size:13px}
+.top-inner{display:flex;align-items:center;gap:18px;min-height:39px}
+.live-label{background:var(--red);padding:7px 15px;font-weight:800;white-space:nowrap}
+.ticker{overflow:hidden;white-space:nowrap;flex:1}
+.ticker span{display:inline-block;animation:ticker 22s linear infinite}
+@keyframes ticker{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.top-time{white-space:nowrap}
+
+/* Header */
+.header{background:white}
+.header-inner{min-height:125px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{background:linear-gradient(135deg,#f00020,#071c55);color:white;padding:13px 18px;border-radius:8px;transform:skew(-8deg);font-family:Roboto,sans-serif;font-weight:900;font-size:30px;line-height:1}
+.brand-icon span{display:block;font-size:12px;text-align:center;letter-spacing:2px}
+.tagline{font-size:20px;font-weight:800;color:var(--navy);text-align:center}
+.tagline span{color:var(--red)}
+.search-box{display:flex;border:1px solid #ddd;border-radius:7px;overflow:hidden}
+.search-box input{padding:12px;border:0;outline:none;width:190px}
+.search-box button{background:var(--red);color:white;border:0;padding:0 17px;cursor:pointer}
+
+/* Navigation */
+.nav{background:var(--navy);color:white;position:sticky;top:0;z-index:50}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.nav a,.nav button{padding:15px 14px;display:block;font-size:14px;font-weight:700;white-space:nowrap}
+.nav a:hover,.nav a.active{background:var(--red);border-radius:5px}
+.menu-toggle{display:none;background:var(--red);color:white;border:0;padding:12px;cursor:pointer}
+
+/* Main */
+main{padding:22px 0 45px}
+.hero-layout{display:grid;grid-template-columns:2fr 1fr;gap:15px}
+.hero{height:340px;border-radius:12px;overflow:hidden;position:relative;background:#15264c}
+.hero img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.hero:hover img{transform:scale(1.04)}
+.hero:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.hero-content{position:absolute;z-index:2;bottom:20px;left:30px;right:30px;color:white}
+.category-tag{display:inline-block;background:var(--red);padding:6px 15px;border-radius:5px;font-weight:800;font-size:13px;margin-bottom:12px}
+.hero h1{font-size:29px;line-height:1.55;margin-bottom:12px}
+.meta{font-family:Roboto,sans-serif;font-size:13px;color:inherit;display:flex;gap:15px;flex-wrap:wrap}
+.hero-arrow{position:absolute;z-index:3;top:45%;border:0;border-radius:50%;width:42px;height:42px;background:white;color:#111;font-size:25px;cursor:pointer}
+.hero-arrow.prev{left:14px}.hero-arrow.next{right:14px}
+
+/* Breaking list */
+.panel{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #0000000b}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;padding:11px 17px;border-bottom:1px solid #eee}
+.panel-heading h2{font-size:20px;color:white;background:var(--red);padding:7px 17px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.panel-heading.blue h2{background:var(--blue)}
+.view-all{color:var(--red);font-weight:800;font-size:13px}
+.breaking-list{padding:10px}
+.breaking-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #eee;align-items:center}
+.breaking-item:last-child{border:0}
+.breaking-item img{width:125px;height:76px;object-fit:cover;border-radius:7px}
+.breaking-item h3{font-size:14px;line-height:1.6}
+.breaking-item small{color:var(--muted);font-family:Roboto,sans-serif;display:block;margin-top:5px}
+
+/* Category tiles */
+.categories{display:grid;grid-template-columns:repeat(9,1fr);gap:12px;margin:18px 0 25px}
+.category-card{background:white;border-radius:10px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 2px 8px #0000000b;cursor:pointer;border:1px solid #eee;transition:.2s}
+.category-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.category-card .emoji{font-size:27px;color:var(--red)}
+.category-card strong{font-size:13px}
+
+/* News columns */
+.news-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-top:20px}
+.news-card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #0000000b}
+.news-content{padding:12px}
+.news-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}
+.news-row:last-child{border:0}
+.news-row img{width:40%;height:105px;object-fit:cover;border-radius:7px}
+.news-row h3{font-size:15px;line-height:1.6}
+.news-row small{color:var(--muted);display:block;margin-top:7px}
+.feature-story img{width:100%;height:205px;object-fit:cover;border-radius:7px}
+.feature-story h3{font-size:18px;line-height:1.7;margin-top:10px}
+.video-thumb{position:relative}
+.video-thumb img{width:100%;height:205px;object-fit:cover;border-radius:7px}
+.play{position:absolute;top:40%;left:43%;background:var(--red);color:white;border:0;border-radius:50%;width:55px;height:55px;font-size:23px;cursor:pointer}
+.video-card h3{font-size:16px;margin-top:10px}
+.video-card p{color:var(--muted);font-size:13px;margin-top:7px}
+
+/* Footer */
+footer{background:#061536;color:white;padding:35px 0 20px;margin-top:20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h2,footer h3{margin-bottom:14px}
+footer p{color:#c3cbe0;line-height:1.8;font-size:14px}
+footer a{display:block;color:#c3cbe0;margin:8px 0;font-size:14px}
+.copyright{border-top:1px solid #ffffff22;text-align:center;margin-top:25px;padding-top:18px;color:#abb7d0;font-size:13px}
+
+/* Mobile bottom navigation */
+.bottom-nav{display:none}
+.no-results{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:1000px){
+ .hero-layout{grid-template-columns:1fr}
+ .breaking-panel{display:block}
+ .categories{grid-template-columns:repeat(5,1fr)}
+ .news-grid{grid-template-columns:1fr 1fr}
+ .video-card{grid-column:span 2}
+ .tagline{display:none}
+}
+@media(max-width:650px){
+ .container{width:94%}
+ .top-time{display:none}
+ .top-inner{gap:8px}
+ .live-label{font-size:11px;padding:8px}
+ .header-inner{min-height:90px}
+ .brand-icon{font-size:22px;padding:10px}
+ .brand-icon span{font-size:9px}
+ .search-box input{width:105px;padding:9px;font-size:12px}
+ .search-box button{padding:0 10px}
+ .nav-inner{display:none;flex-direction:column;align-items:stretch;padding:8px 0}
+ .nav-inner.open{display:flex}
+ .nav a{padding:12px}
+ .menu-toggle{display:block}
+ .nav .container{display:flex;flex-direction:column;align-items:stretch}
+ main{padding-top:12px}
+ .hero{height:310px}
+ .hero-content{left:18px;right:18px;bottom:17px}
+ .hero h1{font-size:20px}
+ .hero-arrow{width:34px;height:34px;font-size:19px}
+ .categories{grid-template-columns:repeat(3,1fr);gap:8px}
+ .category-card{min-height:75px}
+ .category-card .emoji{font-size:23px}
+ .category-card strong{font-size:12px}
+ .news-grid{grid-template-columns:1fr}
+ .video-card{grid-column:auto}
+ .news-row img{height:90px}
+ .news-row h3{font-size:14px}
+ .breaking-item img{width:105px;height:70px}
+ .breaking-item h3{font-size:13px}
+ .panel-heading h2{font-size:16px}
+ .footer-grid{grid-template-columns:1fr}
+ .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;z-index:100;display:flex;justify-content:space-around;box-shadow:0 -2px 12px #0002}
+ .bottom-nav a{flex:1;text-align:center;padding:9px 2px;font-size:11px;font-weight:700}
+ .bottom-nav span{display:block;font-size:20px;margin-bottom:3px}
+ body{padding-bottom:62px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+ <div class="container top-inner">
+  <div class="live-label">● BREAKING NEWS</div>
+  <div class="ticker"><span>ગુજરાતમાં આવતીકાલથી વરસાદની શક્યતા • હવામાન વિભાગે એલર્ટ જાહેર કર્યું • દેશના તાજા સમાચાર અહીં વાંચો</span></div>
+  <div class="top-time" id="clock">Loading...</div>
+ </div>
+</div>
+
+<header class="header">
+ <div class="container header-inner">
+  <a class="brand" href="#">
+   <div class="brand-icon">SPEED<span>NEWS NETWORK</span></div>
+  </a>
+  <div class="tagline">સત્ય <span>•</span> ઝડપી <span>•</span> વિશ્વસનીય સમાચાર</div>
+  <form class="search-box" id="searchForm">
+   <input type="search" id="searchInput" placeholder="Search News...">
+   <button type="submit">⌕</button>
+  </form>
+ </div>
+</header>
+
+<nav class="nav">
+ <div class="container">
+  <button class="menu-toggle" id="menuToggle">☰ MENU</button>
+  <div class="nav-inner" id="navLinks">
+   <a class="active" href="#">⌂ Home</a>
+   <a href="#latest" data-category="Gujarat">Gujarat</a>
+   <a href="#latest" data-category="India">India</a>
+   <a href="#latest" data-category="World">World</a>
+   <a href="#latest" data-category="Politics">Politics</a>
+   <a href="#latest" data-category="Business">Business</a>
+   <a href="#latest" data-category="Sports">Sports</a>
+   <a href="#latest" data-category="Entertainment">Entertainment</a>
+   <a href="#videos">▷ Videos</a>
+   <a href="#gallery">▧ Photo Gallery</a>
+   <a href="#live">◉ Live TV</a>
+  </div>
+ </div>
+</nav>
+
+<main class="container">
+
+ <section class="hero-layout">
+  <div class="hero" id="hero">
+   <img id="heroImage" src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200" alt="Dwarka temple">
+   <button class="hero-arrow prev" id="prevSlide">‹</button>
+   <button class="hero-arrow next" id="nextSlide">›</button>
+   <div class="hero-content">
+    <span class="category-tag" id="heroCategory">Gujarat</span>
+    <h1 id="heroTitle">ગુજરાતના તાજા અને વિશ્વસનીય સમાચાર વાંચો</h1>
+    <div class="meta"><span id="heroDate">◷ Today</span><span>◉ 12.7K Views</span></div>
+   </div>
+  </div>
+
+  <section class="panel breaking-panel">
+   <div class="panel-heading"><h2>⚡ Breaking News</h2><a class="view-all" href="#latest">View All ›</a></div>
+   <div class="breaking-list" id="breakingList">
+    <article class="breaking-item"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400" alt=""><div><h3>ગુજરાતમાં વરસાદની શક્યતા, હવામાન વિભાગનું એલર્ટ</h3><small>◷ 5 min ago</small></div></article>
+    <article class="breaking-item"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=400" alt=""><div><h3>દેશના વિકાસ માટે નવી યોજનાઓની જાહેરાત</h3><small>◷ 18 min ago</small></div></article>
+    <article class="breaking-item"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400" alt=""><div><h3>રમતગમતની દુનિયામાં આજના મોટા સમાચાર</h3><small>◷ 32 min ago</small></div></article>
+   </div>
+  </section>
+ </section>
+
+ <section class="categories">
+  <a class="category-card" href="#latest" data-category="Gujarat"><span class="emoji">📍</span><strong>Gujarat</strong></a>
+  <a class="category-card" href="#latest" data-category="India"><span class="emoji">🇮🇳</span><strong>India</strong></a>
+  <a class="category-card" href="#latest" data-category="World"><span class="emoji">🌍</span><strong>World</strong></a>
+  <a class="category-card" href="#latest" data-category="Politics"><span class="emoji">🏛️</span><strong>Politics</strong></a>
+  <a class="category-card" href="#latest" data-category="Business"><span class="emoji">📈</span><strong>Business</strong></a>
+  <a class="category-card" href="#latest" data-category="Sports"><span class="emoji">🏆</span><strong>Sports</strong></a>
+  <a class="category-card" href="#latest" data-category="Entertainment"><span class="emoji">🎬</span><strong>Entertainment</strong></a>
+  <a class="category-card" href="#gallery"><span class="emoji">🖼️</span><strong>Photo Gallery</strong></a>
+  <a class="category-card" href="#videos"><span class="emoji">▶️</span><strong>Videos</strong></a>
+ </section>
+
+ <section class="news-grid" id="latest">
+
+  <section class="news-card">
+   <div class="panel-heading blue"><h2>Latest News</h2><a class="view-all" href="#latest">View All ›</a></div>
+   <div class="news-content" id="latestList">
+    <article class="news-row" data-category="Gujarat"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt=""><div><h3>ગુજરાતના વિવિધ વિસ્તારોમાં હવામાનમાં ફેરફારની શક્યતા</h3><small>Gujarat | 2 hours ago</small></div></article>
+    <article class="news-row" data-category="India"><img src="https://images.unsplash.com/photo-1562774053-701939374585?w=500" alt=""><div><h3>શિક્ષણ ક્ષેત્રમાં નવા ફેરફારો અંગે મહત્વની માહિતી</h3><small>India | 3 hours ago</small></div></article>
+    <article class="news-row" data-category="Business"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" alt=""><div><h3>ભારતીય બજારમાં બિઝનેસ અને ટેકનોલોજીના નવા સમાચાર</h3><small>Business | 4 hours ago</small></div></article>
+   </div>
+  </section>
+
+  <section class="news-card">
+   <div class="panel-heading"><h2>Top Stories</h2><a class="view-all" href="#latest">View All ›</a></div>
+   <div class="news-content">
+    <article class="feature-story">
+     <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700" alt="Farmer">
+     <h3>ખેડૂતો માટે ખુશખબર, ખેતી અને ગ્રામ્ય વિકાસ અંગે મહત્વની માહિતી</h3>
+     <small>Gujarat | 4 hours ago</small>
+    </article>
+   </div>
+  </section>
+
+  <section class="news-card video-card" id="videos">
+   <div class="panel-heading blue"><h2>Video News</h2><a class="view-all" href="#videos">View All ›</a></div>
+   <div class="news-content">
+    <div class="video-thumb">
+     <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=700" alt="News studio">
+     <button class="play" onclick="alert('Demo video section. Add your video link here!')">▶</button>
+    </div>
+    <h3>SPEED NEWS NETWORK | આજના મુખ્ય સમાચાર</h3>
+    <p>▶ 18.4K Views | 6 hours ago</p>
+   </div>
+  </section>
+ </section>
+
+ <section class="news-card" id="gallery" style="margin-top:20px">
+  <div class="panel-heading blue"><h2>Photo Gallery</h2><a class="view-all" href="#gallery">View All ›</a></div>
+  <div class="news-content" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+   <img style="width:100%;height:130px;object-fit:cover;border-radius:8px" src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=500" alt="Temple">
+   <img style="width:100%;height:130px;object-fit:cover;border-radius:8px" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500" alt="Village">
+   <img style="width:100%;height:130px;object-fit:cover;border-radius:8px" src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500" alt="Sports">
+  </div>
+ </section>
+
+ <section class="news-card" id="live" style="margin-top:20px">
+  <div class="panel-heading"><h2>🔴 Live TV</h2></div>
+  <div class="news-content"><p>અમારી Live TV સેવા ટૂંક સમયમાં શરૂ થશે.</p></div>
+ </section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><h2>SPEED NEWS NETWORK</h2><p>સત્ય • ઝડપી • વિશ્વસનીય સમાચાર<br>ગુજરાત અને દેશ-વિદેશના સમાચાર માટે તમારું વિશ્વસનીય ન્યૂઝ પ્લેટફોર્મ.</p></div>
+   <div><h3>Quick Links</h3><a href="#">Home</a><a href="#latest">Latest News</a><a href="#videos">Videos</a><a href="#gallery">Gallery</a></div>
+   <div><h3>Categories</h3><a href="#latest">Gujarat</a><a href="#latest">India</a><a href="#latest">World</a><a href="#latest">Business</a></div>
+  </div>
+  <div class="copyright">© 2026 SPEED NEWS NETWORK. All Rights Reserved.</div>
+ </div>
+</footer>
+
+<div class="bottom-nav">
+ <a href="#"><span>⌂</span>Home</a>
+ <a href="#videos"><span>▷</span>Videos</a>
+ <a href="#live"><span>◉</span>Live TV</a>
+ <a href="#gallery"><span>▧</span>Gallery</a>
+ <a href="#latest"><span>☰</span>News</a>
+</div>
+
+<script>
+const slides = [
+ {category:"Gujarat",title:"ગુજરાતના તાજા અને વિશ્વસનીય સમાચાર વાંચો",image:"https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200"},
+ {category:"India",title:"ભારતના મહત્વના સમાચાર અને નવી ઘટનાઓ",image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200"},
+ {category:"World",title:"વિશ્વભરના સમાચારો હવે એક જ જગ્યાએ",image:"https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1200"}
+];
+let slideIndex=0;
+function showSlide(){
+ const slide=slides[slideIndex];
+ document.getElementById("heroImage").src=slide.image;
+ document.getElementById("heroCategory").textContent=slide.category;
+ document.getElementById("heroTitle").textContent=slide.title;
+ document.getElementById("heroDate").textContent="◷ "+new Date().toLocaleDateString("en-IN");
+}
+document.getElementById("nextSlide").onclick=()=>{slideIndex=(slideIndex+1)%slides.length;showSlide()};
+document.getElementById("prevSlide").onclick=()=>{slideIndex=(slideIndex-1+slides.length)%slides.length;showSlide()};
+setInterval(()=>{slideIndex=(slideIndex+1)%slides.length;showSlide()},6000);
+
+function updateClock(){
+ document.getElementById("clock").textContent=new Date().toLocaleString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+updateClock();setInterval(updateClock,30000);
+
+document.getElementById("menuToggle").onclick=()=>{
+ document.getElementById("navLinks").classList.toggle("open");
+};
+
+document.querySelectorAll("[data-category]").forEach(link=>{
+ link.addEventListener("click",()=>{
+  const category=link.dataset.category;
+  document.querySelectorAll(".news-row").forEach(row=>{
+   row.style.display=(row.dataset.category===category)?"flex":"none";
+  });
+  document.getElementById("navLinks").classList.remove("open");
+ });
+});
+
+document.getElementById("searchForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ let count=0;
+ document.querySelectorAll(".news-row,.breaking-item").forEach(item=>{
+  const match=item.innerText.toLowerCase().includes(query);
+  item.style.display=(!query||match)?"flex":"none";
+  if(match)count++;
+ });
+ if(!query){alert("સમાચાર શોધવા માટે શબ્દ લખો.");return;}
+ if(count===0)alert("આ શબ્દ માટે કોઈ demo સમાચાર મળ્યા નથી.");
+ document.getElementById("latest").scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
